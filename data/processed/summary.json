@@ -9,5 +9,9 @@
   "affected_expected_2022": 65584,
   "missing_vs_expected": 33288,
   "affected_vacant_share_pct": 22.8,
-  "rest_vacant_share_pct": 16.4
+  "rest_vacant_share_pct": 16.4,
+  "emptied_sectors": 33,
+  "emptied_pop_2010": 26952,
+  "emptied_pop_2022_est": 394,
+  "emptied_households_2010": 7783
 }

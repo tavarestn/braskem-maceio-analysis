@@ -1,0 +1,7 @@
+metric,value,unit,note,source_url
+area_subsiding_total,54.8,km2,"area with subsidence >=3 mm/yr, 2016-2024 (10.75% of the city)",https://www.mdpi.com/2072-4292/17/24/3974
+area_ge_10mm_yr,5.1,km2,class S10 (>=10 mm/yr),https://www.mdpi.com/2072-4292/17/24/3974
+area_mining_bowl_A1,8.6,km2,central mining macro-area A1 (15.7% of subsiding area),https://www.mdpi.com/2072-4292/17/24/3974
+max_rate_sampled,-41.0,mm/yr,lagoon margin point (macro-area A2),https://www.mdpi.com/2072-4292/17/24/3974
+rate_bom_parto_flexal,-25.2,mm/yr,sampled point in A1,https://www.mdpi.com/2072-4292/17/24/3974
+max_cumulative_sampled,-328,mm,"lagoon margin point (A2), 2016-2024",https://www.mdpi.com/2072-4292/17/24/3974

@@ -196,3 +196,56 @@ def timeline(t: pd.DataFrame, out: Path):
              **SOURCE_STYLE)
     fig.savefig(out)
     plt.close(fig)
+
+
+ZONE_COLORS = {"Área esvaziada": HIGHLIGHT, "Bairros atingidos, fora da área esvaziada": "#f9c3a3",
+               "Resto da cidade": NEUTRAL}
+
+
+def emptied_map(s, bairros, out: Path):
+    """2010 sectors coloured by zone, zoomed on the affected bairros."""
+    fig, ax = plt.subplots(figsize=(8, 8))
+    for z, col in ZONE_COLORS.items():
+        s[s.zone == z].plot(ax=ax, color=col, edgecolor="white", linewidth=0.3)
+    s[s.emptied & ~s.in_affected_bairros].plot(ax=ax, color="#8c8c8c", edgecolor="white", linewidth=0.3)
+    aff = bairros[bairros.NM_BAIRRO.isin(["Pinheiro", "Mutange", "Bebedouro", "Bom Parto", "Farol"])]
+    aff.boundary.plot(ax=ax, color=INK, linewidth=1)
+    minx, miny, maxx, maxy = aff.total_bounds
+    ax.set_xlim(minx - 0.01, maxx + 0.01)
+    ax.set_ylim(miny - 0.01, maxy + 0.01)
+    for _, r in aff.iterrows():
+        p = r.geometry.representative_point()
+        ax.text(p.x, p.y, r.NM_BAIRRO, fontsize=8.5, weight="bold", color=INK, ha="center",
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85))
+    ax.set_axis_off()
+    legend(fig, 0.01, 0.06, [(HIGHLIGHT, "área esvaziada"), ("#f9c3a3", "resto dos bairros atingidos"),
+                             (NEUTRAL, "resto da cidade")])
+    _title(fig, "Quarteirão por quarteirão: onde não sobrou quase ninguém",
+           "Setores censitários de 2010 que perderam mais de 80% dos moradores até 2022")
+    fig.text(0.01, 0.02, "Fonte: IBGE, Censos 2010 e 2022 (setores), população de 2022 interpolada por área. "
+             "Contorno preto: limites dos bairros.", **SOURCE_STYLE)
+    fig.savefig(out)
+    plt.close(fig)
+
+
+def who_left(p: pd.DataFrame, out: Path):
+    """Small multiples: income of household head and share black or brown, by zone."""
+    labels = ["Área esvaziada", "Resto dos bairros\natingidos", "Resto da cidade"]
+    cols = [ZONE_COLORS[z] for z in p.index]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8))
+    for ax, col, fmt, ttl in [(a1, "income_head_2010", lambda v: f"R$ {v:,.0f}".replace(",", "."),
+                               "Renda média do responsável\npelo domicílio (R$ de 2010)"),
+                              (a2, "black_or_brown_pct", lambda v: f"{v:.0f}%".replace(".", ","),
+                               "Moradores pretos\nou pardos")]:
+        ax.bar(labels, p[col], color=cols, width=0.6)
+        for i, v in enumerate(p[col]):
+            ax.text(i, v * 1.02, fmt(v), ha="center", fontsize=9, weight="bold", color=INK)
+        ax.set_title(ttl, fontsize=9.5, color=INK, loc="left")
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="x", labelsize=8.5, length=0)
+    _title(fig, "Quem morava na área esvaziada se parecia com a média de Maceió",
+           "Perfil dos moradores em 2010, antes do afundamento. O Farol e a parte do Pinheiro que ficou puxam a renda do resto dos bairros atingidos para cima.")
+    fig.text(0.01, -0.04, "Fonte: IBGE, Censo 2010 (Básico V005; Pessoa03). Valores nominais de 2010.", **SOURCE_STYLE)
+    fig.savefig(out)
+    plt.close(fig)

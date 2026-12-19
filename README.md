@@ -29,6 +29,35 @@ calculada do zero a partir dos microdados do Censo, para que qualquer pessoa pos
 
 ![Mapa](docs/figures/02_mapa_variacao.png)
 
+### Quarteirão por quarteirão
+
+O bairro inteiro não é a área de risco, então a análise desce ao **setor censitário** (a menor unidade
+do IBGE). Como os setores mudaram entre 2010 e 2022, a população de 2022 é redistribuída pela malha de
+2010 proporcionalmente à área.
+
+![Área esvaziada](docs/figures/07_area_esvaziada.png)
+
+- **33 setores perderam mais de 80% dos moradores.** Tinham **26.952 pessoas e 7.783 domicílios em
+  2010**; em 2022, a estimativa é de **394 pessoas**.
+- O resultado quase não muda com o limiar: de 25,7 mil (perda acima de 90%) a 30,5 mil pessoas
+  (perda acima de 50%). Ver [`sensibilidade_limiar.csv`](data/processed/sensibilidade_limiar.csv).
+- Fora dos bairros atingidos, setores com a mesma queda somam só 4,1 mil moradores: o esvaziamento é
+  concentrado na área afetada.
+
+![Quem morava](docs/figures/08_quem_morava.png)
+
+- Quem morava na área esvaziada **não era mais rico que a média da cidade**: renda média do responsável
+  de R$ 1.304 em 2010, contra R$ 1.325 no resto de Maceió; 59% pretos ou pardos, contra 62%.
+- Dentro da área há muita diferença: no Mutange e na parte esvaziada do Bom Parto, a renda média do
+  responsável era de cerca de R$ 560 a R$ 590.
+
+### O que dizem os satélites
+
+Um estudo com radar de satélite (Sentinel-1, 2016–2024) encontrou cerca de **54,8 km² de Maceió
+afundando pelo menos 3 mm por ano**, dos quais só 8,6 km² ficam na área central de mineração
+(Lima et al., *Remote Sensing*, 2025). Os números estão em
+[`insar_published.csv`](data/curated/insar_published.csv); este repositório não processa as imagens.
+
 ![A conta](docs/figures/03_a_conta.png)
 
 - As 11 multas da Agência Nacional de Mineração somaram **R$ 40 mil**, segundo o diretor da agência na
@@ -54,6 +83,9 @@ anos ou décadas.
 |---|---|---|
 | [`data/processed/bairros_2010_2022.csv`](data/processed/bairros_2010_2022.csv) | População 2010 e 2022, domicílios e vazios, por bairro | IBGE, calculado por `scripts/build.py` |
 | [`data/processed/bairros_maceio.geojson`](data/processed/bairros_maceio.geojson) | Malha dos bairros com a variação | IBGE, malha de bairros 2022 |
+| [`data/processed/setores_2010_2022.csv`](data/processed/setores_2010_2022.csv) | Um setor de 2010 por linha: moradores 2010, estimativa 2022, renda, cor ou raça, zona | IBGE, interpolação areal |
+| [`data/processed/perfil_2010_por_zona.csv`](data/processed/perfil_2010_por_zona.csv) | Perfil de 2010 por zona | IBGE |
+| [`data/processed/setores_bairros_atingidos.geojson`](data/processed/setores_bairros_atingidos.geojson) | Setores dos bairros atingidos com a classificação | IBGE |
 | [`data/curated/money.csv`](data/curated/money.csv) | Multas, acordos, pagamentos, pedidos e estimativas | Uma URL por linha |
 | [`data/curated/pcf_paid_over_time.csv`](data/curated/pcf_paid_over_time.csv) | Valor acumulado pago aos moradores | Uma URL por linha |
 | [`data/curated/cavities.csv`](data/curated/cavities.csv) | Situação das 35 cavidades | Braskem, release 2T26 |
@@ -65,7 +97,7 @@ anos ou décadas.
 git clone https://github.com/tavarestn/braskem-maceio-analysis.git
 cd braskem-maceio-analysis
 pip install -r requirements.txt
-python scripts/build.py      # baixa ~80 MB do IBGE, recalcula as tabelas e refaz os gráficos
+python scripts/build.py      # baixa ~110 MB do IBGE, recalcula as tabelas e refaz os gráficos
 pytest -q
 ```
 
@@ -73,9 +105,12 @@ pytest -q
 
 - **População:** 2010 usa os setores censitários (pessoas residentes) somados por bairro; 2022 usa os
   agregados por bairro do IBGE. Os nomes são casados sem acento e sem maiúsculas; os 50 bairros casam.
-- **O bairro inteiro não é a área de risco.** A desocupação seguiu o mapa da Defesa Civil, que cobre
-  só parte do Farol e de outros bairros. Por isso o Farol cresceu 6% e a queda total subestima quem saiu
-  da área de risco em si.
+- **O bairro inteiro não é a área de risco.** Por isso existe a análise por setor. A "área esvaziada" é
+  observada pela queda de população, e não o polígono oficial da Defesa Civil, que não está disponível
+  em formato aberto. É um limite inferior.
+- **Interpolação por área** supõe que as pessoas estão distribuídas de forma uniforme dentro de cada
+  setor de 2022.
+- **2010 não é 2018.** O Censo 2010 é o retrato mais próximo antes do tremor nesse nível de detalhe.
 - **Outros bairros também perderam gente** (Jaraguá -53%, Centro -28%) por razões que este estudo não
   investiga, como o esvaziamento do centro histórico.
 - **Valores financeiros** são nominais, sem correção pela inflação, e vêm de fontes diferentes (empresa,
@@ -84,11 +119,15 @@ pytest -q
 - **Nada aqui é julgamento.** A Braskem é ré numa ação penal ainda não julgada; estimativas da PF e
   pedidos das Defensorias são posições de parte. A empresa contesta algumas multas.
 
+## Artigo
+
+O método completo, os resultados e os limites estão em formato acadêmico em
+[`docs/ARTIGO.md`](docs/ARTIGO.md), como base para TCC ou iniciação científica.
+
 ## Próximos passos
 
-- Cruzar a área do Mapa de Linhas de Ações Prioritárias (versão 5) com os setores censitários.
-- Usar o mapa de deformação por satélite já publicado (Sentinel-1, 2016–2024) para comparar
-  afundamento e população.
+- Vetorizar o Mapa de Linhas de Ações Prioritárias (versão 5) e repetir a análise com a área oficial.
+- Cruzar a área esvaziada com as classes de velocidade de afundamento do estudo de satélite.
 - Estudo de evento com a ação BRKM5 nos marcos do caso.
 
 ---
