@@ -128,7 +128,6 @@ O método completo, os resultados e os limites estão em formato acadêmico em
 
 - Vetorizar o Mapa de Linhas de Ações Prioritárias (versão 5) e repetir a análise com a área oficial.
 - Cruzar a área esvaziada com as classes de velocidade de afundamento do estudo de satélite.
-- Estudo de evento com a ação BRKM5 nos marcos do caso.
 
 ---
 Feito por **Antonio Tavares**: KYC, crimes financeiros, dados e automação com IA.
