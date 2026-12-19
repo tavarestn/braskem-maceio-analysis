@@ -1,0 +1,13 @@
+{
+  "city_2010": 932116,
+  "city_2022": 960780,
+  "affected_2010": 61497,
+  "affected_2022": 32296,
+  "affected_lost": 29201,
+  "affected_change_pct": -47.5,
+  "rest_change_pct": 6.6,
+  "affected_expected_2022": 65584,
+  "missing_vs_expected": 33288,
+  "affected_vacant_share_pct": 22.8,
+  "rest_vacant_share_pct": 16.4
+}
