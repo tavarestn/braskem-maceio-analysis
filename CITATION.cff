@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se usar estes dados ou o código, cite assim. If you use this work, please cite it as below."
+title: "A conta de Maceió: deslocamento populacional causado pela subsidência em Maceió (AL), Censos 2010 e 2022"
+authors:
+  - family-names: Tavares
+    given-names: Antonio
+    affiliation: "Universidade Presbiteriana Mackenzie, Faculdade de Computação e Informática"
+type: software
+repository-code: "https://github.com/tavarestn/braskem-maceio-analysis"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-20"
+keywords:
+  - Maceió
+  - subsidência
+  - censo demográfico
+  - IBGE
+  - dados abertos
+  - interpolação areal
+  - geoprocessamento
