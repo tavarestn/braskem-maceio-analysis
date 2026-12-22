@@ -1,6 +1,7 @@
 # A conta de Maceió
 
 ![tests](https://github.com/tavarestn/braskem-maceio-analysis/actions/workflows/ci.yml/badge.svg)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25546990.svg)](https://doi.org/10.5281/zenodo.25546990)
 ![dados](https://img.shields.io/badge/dados-IBGE%20·%20SEC%20·%20Senado-009c3b)
 
 **Uma análise aberta, com dados públicos, do afundamento do solo em cinco bairros de Maceió ligado à
@@ -139,3 +140,10 @@ O método completo, os resultados e os limites estão em formato acadêmico em
 ---
 Feito por **Antonio Tavares**: KYC, crimes financeiros, dados e automação com IA.
 Dados públicos; correções são bem-vindas via *issue*.
+
+## Como citar
+
+Tavares, A. (2026). *A conta de Maceió: deslocamento populacional causado pela subsidência em Maceió (AL),
+Censos 2010 e 2022* (v1.0.0) [Conjunto de dados e código]. Zenodo. https://doi.org/10.5281/zenodo.25546990
+
+O DOI acima sempre aponta para a versão mais recente. A versão 1.0.0 tem o DOI 10.5281/zenodo.25546991.

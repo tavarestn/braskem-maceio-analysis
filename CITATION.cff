@@ -9,6 +9,11 @@ type: software
 repository-code: "https://github.com/tavarestn/braskem-maceio-analysis"
 license: MIT
 version: "1.0.0"
+doi: "10.5281/zenodo.25546990"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25546991"
+    description: "Version 1.0.0"
 date-released: "2026-12-20"
 keywords:
   - Maceió
