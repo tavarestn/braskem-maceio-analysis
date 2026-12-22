@@ -10,6 +10,13 @@ extração de sal-gema: quem saiu, quanto foi pago, quanto foi multado e o que a
 > 2010 and 2022 censuses, it measures how the five affected neighbourhoods emptied out, and sets the
 > fines, settlements, payments and estimates side by side, each with its public source.*
 
+| | |
+|---|---|
+| **Pergunta** | Quantas pessoas saíram dos bairros atingidos pelo afundamento do solo em Maceió, e quanto já foi pago e multado? |
+| **Método** | Microdados dos Censos 2010 e 2022 do IBGE por bairro e por setor censitário, com interpolação areal, e uma base de valores com a fonte de cada linha. |
+| **Resultado** | Os cinco bairros foram de 61.497 para 32.296 moradores (-47,5%); 33 setores perderam mais de 80% dos moradores. |
+| **Ver** | [Página interativa](https://claude.ai/artifact/QTWbtuhZPfQZdpkTenfJzs) · [artigo](docs/ARTIGO.md) · dados em `data/processed/` |
+
 ## Por que este repositório existe
 
 O caso de Maceió tem muitos números espalhados em notícias, relatórios do Senado, balanços da empresa e
