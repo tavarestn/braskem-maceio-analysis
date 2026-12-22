@@ -1,0 +1,17 @@
+{
+  "title": "A conta de Maceió: deslocamento populacional causado pela subsidência em Maceió (AL), Censos 2010 e 2022",
+  "upload_type": "dataset",
+  "description": "<p>Análise aberta, com dados públicos, do afundamento do solo em cinco bairros de Maceió (AL) ligado à extração de sal-gema. A partir dos Censos Demográficos de 2010 e 2022 do IBGE, mede por bairro e por setor censitário quanto a população dos bairros atingidos caiu, e reúne, com a fonte de cada linha, indenizações, acordos, multas e estimativas publicadas.</p><p><em>English:</em> an open-data analysis of the Maceió (Brazil) ground-subsidence disaster. Using the 2010 and 2022 censuses, it measures how the five affected neighbourhoods emptied out, at neighbourhood and census-tract level, and sets fines, settlements, payments and estimates side by side, each with its public source. Code is MIT-licensed; data remain under their sources' terms.</p>",
+  "creators": [
+    {
+      "name": "Tavares, Antonio",
+      "affiliation": "Universidade Presbiteriana Mackenzie, Faculdade de Computação e Informática"
+    }
+  ],
+  "keywords": ["Maceió", "subsidência", "censo demográfico", "IBGE", "dados abertos", "interpolação areal", "geoprocessamento", "ground subsidence", "census"],
+  "license": "MIT",
+  "language": "por",
+  "related_identifiers": [
+    {"identifier": "https://github.com/tavarestn/braskem-maceio-analysis", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}
